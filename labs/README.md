@@ -14,5 +14,5 @@ Reproducible AI engineering experiments. Each lab lists its configuration, measu
 
 - **Measure the worst case, not only the median.** That's what users notice.
 - **On CPU, prompt length decides the wait.** Keep prompts short, and keep the fixed part at the start so it can be cached.
-- **A small file is not fast math.** Low-bit formats need matching kernels.
+- **A small file is not a fast model.** Measure prompt speed before you plan with it.
 - **Turn thinking off by default** and treat an empty answer as an error.

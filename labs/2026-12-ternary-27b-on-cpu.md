@@ -51,17 +51,18 @@ For comparison, on the same CPU:
 - **Prompt processing dominated.** 150 of 175 seconds went into reading the input, before the first answer token.
 - **Answer speed was slow but not the problem.** About 4–5 tokens per second.
 - **Caching helps, but only partly.** Reusing the system prompt saved about 40%. The retrieved passages change per question, so they always have to be read.
-- **The cause is the weight format, not the CPU.** Stock llama.cpp has no fast CPU kernels for ternary weights. A small file does not mean fast math.
+- **The cause is not established.** These numbers show latency on this setup, not why it is slow. Possible factors include the `Q2_0` kernel path that was actually used, the CPU features the build was compiled for (AVX2, AVX-VNNI), the mix of performance and efficiency cores, and the thread count. None of these was checked.
 
 ## Limitations
 
 - Only two prompts. Indicative numbers, not a benchmark.
-- Stock llama.cpp build. Specialized ternary CPU kernels may change the picture completely.
+- The kernel dispatch and build flags were not verified. A build tuned for this CPU, or a newer release, may perform differently.
+- Thread count was not tuned. The i9-13900HK mixes performance and efficiency cores, and 12 threads may not be the best setting.
 - One CPU. Other CPUs (AVX-512, more cores, Apple Silicon) may behave differently.
 
 ## Takeaways
 
-- **File size is not speed.** Low-bit formats fit in memory, but they need matching kernels to run fast.
+- **File size is not speed.** A model that fits in memory can still be too slow. Measure prompt speed before you plan with it.
 - **On CPU, look at prompt speed first.** RAG prompts are long and answers are short, so reading the prompt decides the wait time.
 - **Pick the model by latency budget:**
   - live chat: a small model (4B class) on CPU, or a GPU
@@ -81,3 +82,7 @@ For comparison, on the same CPU:
 
 3. Send a ~1,000-token chat request to `/v1/chat/completions` twice, with the same system prompt.
 4. Compare `timings.prompt_ms` and `timings.predicted_ms` in the responses.
+
+## Open question
+
+**Why is prompt processing this slow?** To find out, check which CPU features the server reports at startup (its `system_info` line), run `llama-bench` with different thread counts, and compare against a model of similar size in a standard 4-bit format.
