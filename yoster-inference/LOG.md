@@ -2,6 +2,24 @@
 
 Newest entries first. Each entry: what was done, what was found, what's next.
 
+## 2026-12-16 — Step 06: thinking off and 32k context on the server
+
+**Done**
+
+- Set the model's defaults in its `model.yaml`: `reasoningEffort: "off"`, `enableThinking: false`, `llm.load.contextLength: 32768`. → [step 06](steps/06-thinking-off-and-context.md)
+- Verified with no client change: no thinking, valid JSON in `content` for `json_schema` requests, 32k context after a just-in-time load. `reasoning_effort: "high"` still turns thinking on per request.
+
+**Found**
+
+- The first agent on the app server failed with "returned no text": with thinking on, a `json_schema` answer landed in `reasoning_content` and `content` stayed empty.
+- LM Studio ignores `chat_template_kwargs: {"enable_thinking": false}`, the field llama.cpp, vLLM and OpenVINO Model Server use. On `/v1/chat/completions` only `reasoning_effort: "none"` works; `"off"` is rejected with HTTP 400.
+- Per-model defaults for the headless daemon aren't documented. The model hub's `model.yaml` works, but a model update may overwrite it.
+- `lms load --context-length` doesn't survive the idle TTL: the next just-in-time load uses the default again.
+
+**Next**
+
+- Structured-output test for the first app's Responses-API request.
+
 ## 2026-12-15 — Milestone 1: the app server talks to the Mac
 
 **Done**

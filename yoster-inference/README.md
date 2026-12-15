@@ -42,6 +42,7 @@ App server (Linux, Docker)                     Inference host (Mac mini, macOS)
 | 4 | **Restrict the port to the app server's IP.** | The runtime's API has little or no authentication of its own. LAN exposure without a filter would let any device use it. |
 | 5 | **No gateway (LiteLLM) in the first iteration.** | One or two consuming apps don't need per-app keys or fallback yet. Adding it later changes nothing on the Mac. |
 | 6 | **First model: `qwen/qwen4-35b-a3b` (MLX, 4-bit, ~33 GB).** | Mixture of experts with ~3B active parameters: fast enough for several apps and for the first app's 120 s time limit, and LM Studio's top pick for this hardware. Fits the 56 GiB GPU limit with ~20 GB left for context. Validated for structured output in step 06. |
+| 7 | **Thinking off and 32k context as server defaults**, not per client. | Clients differ in which field they send (one sent only `chat_template_kwargs`, which LM Studio ignores). A server default covers every client; a client can still ask for thinking per request. |
 
 ## Status
 
@@ -53,7 +54,7 @@ App server (Linux, Docker)                     Inference host (Mac mini, macOS)
 | [03](steps/03-firewall-allow-only-app-server.md) | Firewall: allow only the app server | ✅ Done |
 | [04](steps/04-server-hygiene.md) | Server hygiene: no sleep, restart after power loss, GPU memory limit, FileVault | ✅ Done |
 | [05](steps/05-first-model-and-smoke-test.md) | First model, reboot test and smoke test from the app server | ✅ Done: **milestone 1** |
-| 06 | Tune context and thinking; structured-output test for an existing app | ⏳ Next |
+| [06](steps/06-thinking-off-and-context.md) | Thinking off and 32k context on the server; structured-output test for an existing app | 🔶 Server defaults done; app test open |
 | 07 | Benchmarks | ⬜ Planned |
 
 The running journal is in [LOG.md](LOG.md). Config files (with placeholders) are in [config/](config/).
