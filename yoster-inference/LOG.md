@@ -2,6 +2,30 @@
 
 Newest entries first. Each entry: what was done, what was found, what's next.
 
+## 2026-12-15 — Steps 02 and 03: API on the LAN, app server only
+
+**Done**
+
+- LaunchAgent `com.yoster.llmster` runs llmster in the foreground at login, with `KeepAlive`. The API starts by itself (`autoStartOnLaunch`). → [step 02](steps/02-serve-api-and-start-at-login.md)
+- Crash test: after `kill -9`, launchd restarted llmster and the API answered again.
+- Turned off `logSensitiveData` so server logs don't keep prompt contents.
+- `pf` rules in the sub-anchor `com.apple/yoster-inference`, loaded at boot by the LaunchDaemon `com.yoster.pf`: only the app server may reach the API port; everyone else, IPv4 and IPv6, is dropped. → [step 03](steps/03-firewall-allow-only-app-server.md)
+- Switched the API from `127.0.0.1` to `0.0.0.0` only after the filter was active.
+- Verified from outside: app server ✅ `200 OK`, dev notebook in the same LAN ✅ blocked.
+
+**Found**
+
+- `lms daemon up` returns immediately. launchd needs a foreground process, so the service runs the `llmster` binary directly (via a wrapper that picks the newest version).
+- FileVault is on. No service, system or user level, starts before the disk is unlocked after a reboot. A LaunchAgent is therefore enough and needs no root.
+- The macOS Application Firewall filters by app, not by IP. `pf` was needed.
+- `curl -s` hides `Connection refused`. While the server still listened on localhost, the test from the app server looked like "nothing happens". Use `curl -v` for network tests.
+- The Mac sleeps after **1 minute** idle by default. It only stayed awake because another process held a sleep assertion. → step 04.
+
+**Next**
+
+- Step 04: no sleep, restart after power loss, decide on FileVault vs. unattended restart, GPU memory limit.
+- Then step 05 (first model) and the reboot test to close milestone 1.
+
 ## 2026-12-15 — Step 01: LM Studio headless installed
 
 **Done**

@@ -7,7 +7,7 @@ Turning an Apple Silicon Mac mini into a dedicated **local inference server** fo
 > - **Goal:** The apps on a Linux app server use local models over a REST API instead of a cloud API.
 > - **Inference host:** Mac mini, Apple M5 Pro, 64 GB unified memory.
 > - **Runtime:** LM Studio in headless mode (MLX models), serving an OpenAI-compatible API.
-> - **Status:** LM Studio headless installed, API not yet on the LAN. See [Status](#status).
+> - **Status:** API reachable from the app server only. No model loaded yet. See [Status](#status).
 
 ## Why this exists
 
@@ -48,14 +48,14 @@ App server (Linux, Docker)                     Inference host (Mac mini, macOS)
 | --- | --- | --- |
 | [00](steps/00-hardware-baseline.md) | Hardware baseline and sizing | ✅ Done |
 | [01](steps/01-install-lmstudio-headless.md) | Install LM Studio headless and the `lms` CLI | ✅ Done |
-| 02 | Serve the API on the LAN, start at boot | ⏳ Next |
-| 03 | Firewall: allow only the app server | ⬜ Planned |
-| 04 | Server hygiene: no sleep, restart after power loss, GPU memory limit | ⬜ Planned |
+| [02](steps/02-serve-api-and-start-at-login.md) | Serve the API, start it automatically | ✅ Done |
+| [03](steps/03-firewall-allow-only-app-server.md) | Firewall: allow only the app server | ✅ Done |
+| 04 | Server hygiene: no sleep, restart after power loss, GPU memory limit | ⏳ Next |
 | 05 | First model and smoke test from the app server | ⬜ Planned |
 | 06 | Structured-output compatibility test for an existing app | ⬜ Planned |
 | 07 | Benchmarks | ⬜ Planned |
 
-The running journal is in [LOG.md](LOG.md).
+The running journal is in [LOG.md](LOG.md). Config files (with placeholders) are in [config/](config/).
 
 ## Placeholders
 
@@ -68,5 +68,6 @@ This repository is public. Network addresses, hostnames, tokens and credentials 
 | `<LMSTUDIO_PORT>` | Port of the LM Studio API (LM Studio's default is `1234`) |
 | `<LMSTUDIO_API_TOKEN>` | API token, if authentication is enabled |
 | `<MAC_USER>` | macOS user account that runs the service |
+| `<MODEL_ID>` | Model identifier as returned by `/v1/models` |
 
 Replace them with your own values when following the steps.
