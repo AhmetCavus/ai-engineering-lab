@@ -2,13 +2,32 @@
 
 Newest entries first. Each entry: what was done, what was found, what's next.
 
+## 2026-12-15 — Milestone 1: the app server talks to the Mac
+
+**Done**
+
+- Chat request from the app server over the LAN: answered. → [step 05](steps/05-first-model-and-smoke-test.md#from-the-app-server)
+- Firewall rules reloaded automatically after each restart (from the LaunchDaemon's log, no `sudo` needed).
+- **Milestone 1 reached:** local model on the Mac, reachable from the app server only, survives restarts once the disk is unlocked.
+
+**Found**
+
+- A multi-line `curl` split by pasting sends a GET without body; LM Studio answers `Unexpected endpoint or method`. Keep test commands on one line, use `-X POST`.
+- Correction to the previous entry: the GPU limit and power settings were set by the step 04 installer *after* the restarts, so they are **not yet** reboot-tested. Lesson: compare boot time with log timestamps before calling a reboot test passed.
+- With FileVault, services start only after the unlock: boot 16:06, firewall rules loaded 16:14.
+
+**Next**
+
+- At the next planned restart: confirm GPU limit and power settings at boot, and test the SSH unlock.
+- Step 06: context size and thinking mode for real use, then the structured-output test for the first app.
+
 ## 2026-12-15 — Step 05: first model running
 
 **Done**
 
 - Downloaded `qwen/qwen4-35b-a3b` (MLX 4-bit, 32.9 GB incl. a 0.8 GB `Dflash2` helper). Chosen by the user after weighing mixture-of-experts vs. dense. → [step 05](steps/05-first-model-and-smoke-test.md)
 - Smoke test over the OpenAI-compatible API, streamed: **0.2 s** to first token and **73.7 tokens/s** warm; cold start with loading ~18 s; a 3.9k-token prompt is read in ~3.6 s (~1,000 tokens/s).
-- Reboot check: after two restarts, the LM Studio service, the API on the LAN, the GPU limit and the power settings all came back on their own.
+- Reboot check: after two restarts, the LM Studio service and the API on the LAN came back on their own. (GPU limit and power settings: see the correction in the next entry.)
 
 **Found**
 

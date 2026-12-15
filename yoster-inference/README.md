@@ -7,7 +7,7 @@ Turning an Apple Silicon Mac mini into a dedicated **local inference server** fo
 > - **Goal:** The apps on a Linux app server use local models over a REST API instead of a cloud API.
 > - **Inference host:** Mac mini, Apple M5 Pro, 64 GB unified memory.
 > - **Runtime:** LM Studio in headless mode (MLX models), serving an OpenAI-compatible API.
-> - **Status:** `qwen/qwen4-35b-a3b` serving ~74 tokens/s. Last checks for milestone 1 open. See [Status](#status).
+> - **Status:** ✅ Milestone 1: the app server uses `qwen/qwen4-35b-a3b` over the LAN at ~74 tokens/s. See [Status](#status).
 
 ## Why this exists
 
@@ -52,8 +52,8 @@ App server (Linux, Docker)                     Inference host (Mac mini, macOS)
 | [02](steps/02-serve-api-and-start-at-login.md) | Serve the API, start it automatically | ✅ Done |
 | [03](steps/03-firewall-allow-only-app-server.md) | Firewall: allow only the app server | ✅ Done |
 | [04](steps/04-server-hygiene.md) | Server hygiene: no sleep, restart after power loss, GPU memory limit, FileVault | ✅ Done |
-| [05](steps/05-first-model-and-smoke-test.md) | First model, reboot test and smoke test from the app server | 🔶 Mostly done: app-server chat test and firewall-after-reboot open |
-| 06 | Structured-output compatibility test for an existing app | ⬜ Planned |
+| [05](steps/05-first-model-and-smoke-test.md) | First model, reboot test and smoke test from the app server | ✅ Done: **milestone 1** |
+| 06 | Tune context and thinking; structured-output test for an existing app | ⏳ Next |
 | 07 | Benchmarks | ⬜ Planned |
 
 The running journal is in [LOG.md](LOG.md). Config files (with placeholders) are in [config/](config/).

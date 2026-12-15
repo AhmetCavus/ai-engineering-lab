@@ -1,7 +1,7 @@
 # 05 — First model, smoke test and reboot check
 
 **Date:** 15 December 2026
-**Result:** ✅ `qwen/qwen4-35b-a3b` (MLX, 4-bit) serves **~74 tokens/s** at **0.2 s** to the first token when warm. Services, GPU limit and power settings survived two restarts.
+**Result:** ✅ `qwen/qwen4-35b-a3b` (MLX, 4-bit) serves **~74 tokens/s** at **0.2 s** to the first token when warm. Reachable from the app server; the API and the firewall come back after a restart. **Milestone 1 reached.**
 
 ## Model choice
 
@@ -92,18 +92,48 @@ These defaults are fine for a smoke test and get tuned per use case in step 06.
 
 ## Reboot check
 
-The Mac was restarted twice before the model test. Afterwards, without any manual step on the Mac:
+The Mac was restarted twice (FileVault unlock each time) before the model test. Afterwards, without any manual step besides the unlock:
 
-| Check | Command | Result |
+| Check | How | Result |
 | --- | --- | --- |
 | LM Studio service running | `launchctl print gui/$(id -u)/com.yoster.llmster` | ✅ `state = running`, `runs = 1` |
 | API listening on the LAN | `lsof -nP -iTCP:<LMSTUDIO_PORT> -sTCP:LISTEN` | ✅ `*:<LMSTUDIO_PORT>` |
 | API answering | `curl http://127.0.0.1:<LMSTUDIO_PORT>/v1/models` | ✅ `200` |
-| GPU limit set at boot | `sysctl iogpu.wired_limit_mb` | ✅ `57344` |
-| Power settings | `pmset -g` | ✅ `sleep 0`, `autorestart 1` |
-| Firewall rules after restart | `sudo pfctl -a com.apple/yoster-inference -s rules` | ⏳ to confirm |
+| Firewall rules reloaded at boot | `cat /var/log/yoster-inference-pf.log` (readable without `sudo`) | ✅ loaded after each restart, same three rules |
+| GPU limit and power settings at boot | `sysctl iogpu.wired_limit_mb`, `pmset -g` | ⏳ not yet tested: the [step 04](04-server-hygiene.md) installer ran **after** these restarts |
+| Unlock over SSH | `ssh <MAC_USER>@<INFERENCE_HOST_IP>` at the FileVault screen | ⏳ not yet tested |
 
-## Still open for milestone 1
+> **Check the timestamps.** Right after the restarts, the GPU limit and power settings looked correct, but the log files showed they had been set by the installer later, not at boot. Compare `sysctl -n kern.boottime` with the service logs before calling a reboot test passed.
 
-- Chat request **from the app server** (not only `/v1/models`).
-- Firewall confirmed after a restart; notebook still blocked.
+The firewall log also shows FileVault at work: the Mac booted at 16:06, the rules loaded at 16:14. Nothing, not even a root LaunchDaemon, runs before the disk is unlocked.
+
+`pfctl` prints a warning at every load, because the loader re-reads `/etc/pf.conf`:
+
+```
+pfctl: Use of -f option, could result in flushing of rules
+present in the main ruleset added by the system at startup.
+```
+
+The stock main ruleset only contains the `com.apple` anchors, which are re-added by the same file, so nothing is lost here. It would matter if another tool added rules to the main ruleset.
+
+## From the app server
+
+The real client test, a chat request from the app server over the LAN:
+
+```bash
+curl -s -X POST http://<INFERENCE_HOST_IP>:<LMSTUDIO_PORT>/v1/chat/completions -H "Content-Type: application/json" -d '{"model":"qwen/qwen4-35b-a3b","max_tokens":300,"messages":[{"role":"user","content":"Say hello in German and English."}]}'
+```
+
+✅ Answered with the greeting.
+
+> **Pitfall:** pasted as several lines, the shell split the command, curl ran without `-d`, sent a **GET**, and LM Studio answered `Unexpected endpoint or method. (GET /v1/chat/completions)`. That error still proves the network path and firewall work. Keep the command on one line, and add `-X POST` to make the method explicit.
+
+## Milestone 1 ✅
+
+**The Mac serves a local model to the app server over the LAN, and only to the app server.**
+
+- Chat request from the app server works.
+- A second device in the LAN is blocked ([step 03](03-firewall-allow-only-app-server.md)).
+- The API and the firewall come back after a restart (once the disk is unlocked).
+
+Follow-ups, not blocking: GPU limit and power settings across a restart, and the SSH unlock. Both get checked at the next planned restart.
