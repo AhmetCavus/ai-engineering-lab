@@ -50,8 +50,8 @@ App server (Linux, Docker)                     Inference host (Mac mini, macOS)
 | [01](steps/01-install-lmstudio-headless.md) | Install LM Studio headless and the `lms` CLI | ✅ Done |
 | [02](steps/02-serve-api-and-start-at-login.md) | Serve the API, start it automatically | ✅ Done |
 | [03](steps/03-firewall-allow-only-app-server.md) | Firewall: allow only the app server | ✅ Done |
-| 04 | Server hygiene: no sleep, restart after power loss, GPU memory limit | ⏳ Next |
-| 05 | First model and smoke test from the app server | ⬜ Planned |
+| [04](steps/04-server-hygiene.md) | Server hygiene: no sleep, restart after power loss, GPU memory limit, FileVault | ✅ Done |
+| 05 | First model, reboot test and smoke test from the app server | ⏳ Next |
 | 06 | Structured-output compatibility test for an existing app | ⬜ Planned |
 | 07 | Benchmarks | ⬜ Planned |
 

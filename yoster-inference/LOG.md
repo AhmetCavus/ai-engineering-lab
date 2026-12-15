@@ -2,6 +2,25 @@
 
 Newest entries first. Each entry: what was done, what was found, what's next.
 
+## 2026-12-15 — Step 04: server hygiene
+
+**Done**
+
+- Power: never sleep, restart after power failure, wake on LAN. → [step 04](steps/04-server-hygiene.md)
+- GPU memory limit raised to 56 GiB of 64 GB, set at every boot by the LaunchDaemon `com.yoster.gpu-limit`.
+- macOS updates: download automatically, install manually. Security responses and data files still install automatically.
+- FileVault stays on. Remote Login (SSH) enabled for the admin user only, for remote unlock after a power cut.
+
+**Found**
+
+- Since macOS 26, Apple silicon Macs can be unlocked over SSH while FileVault waits for the password. Password only, no keys, before the unlock.
+- Automatic update restarts are supposed to unlock FileVault once, but failures are reported. Not worth the risk on a server.
+- Unattended restart is only fully automatic with `sudo fdesetup authrestart`. A power cut needs one SSH login.
+
+**Next**
+
+- Reboot test with SSH unlock, then the first model (step 05). Together they close milestone 1.
+
 ## 2026-12-15 — Steps 02 and 03: API on the LAN, app server only
 
 **Done**
