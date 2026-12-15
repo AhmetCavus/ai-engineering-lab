@@ -71,6 +71,8 @@ A self-hosted development environment for running local AI models without a dedi
 
 **Focus:** Unified memory architecture, larger language models, parallel inference and energy-efficient AI workloads.
 
+**Setup log:** [yoster-inference](yoster-inference/README.md) — turning the Mac mini into the LAN's inference server.
+
 ### Technologies
 
 Python · PyTorch · Hugging Face Transformers · LangChain · LangGraph · Ollama · llama.cpp · OpenVINO · MLX

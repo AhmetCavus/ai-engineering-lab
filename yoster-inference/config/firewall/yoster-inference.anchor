@@ -1,0 +1,12 @@
+# yoster-inference: only the app server may reach the LM Studio API (TCP 1234).
+# Loaded into the sub-anchor "com.apple/yoster-inference", which the stock
+# /etc/pf.conf already evaluates via 'anchor "com.apple/*"'.
+api_port = "<LMSTUDIO_PORT>"
+app_server = "<APP_SERVER_IP>"
+
+# Local clients on this Mac (curl, lms) keep working.
+pass  in quick on lo0 proto tcp from any to any port $api_port
+# The app server is allowed (IPv4).
+pass  in quick inet proto tcp from $app_server to any port $api_port
+# Everyone else, IPv4 and IPv6, is dropped.
+block drop in quick proto tcp from any to any port $api_port
