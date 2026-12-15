@@ -7,7 +7,7 @@ Turning an Apple Silicon Mac mini into a dedicated **local inference server** fo
 > - **Goal:** The apps on a Linux app server use local models over a REST API instead of a cloud API.
 > - **Inference host:** Mac mini, Apple M5 Pro, 64 GB unified memory.
 > - **Runtime:** LM Studio in headless mode (MLX models), serving an OpenAI-compatible API.
-> - **Status:** Planning done, setup not started. See [Status](#status).
+> - **Status:** LM Studio headless installed, API not yet on the LAN. See [Status](#status).
 
 ## Why this exists
 
@@ -47,8 +47,8 @@ App server (Linux, Docker)                     Inference host (Mac mini, macOS)
 | Step | Topic | Status |
 | --- | --- | --- |
 | [00](steps/00-hardware-baseline.md) | Hardware baseline and sizing | ✅ Done |
-| 01 | Install LM Studio headless and the `lms` CLI | ⏳ Next |
-| 02 | Serve the API on the LAN, start at boot | ⬜ Planned |
+| [01](steps/01-install-lmstudio-headless.md) | Install LM Studio headless and the `lms` CLI | ✅ Done |
+| 02 | Serve the API on the LAN, start at boot | ⏳ Next |
 | 03 | Firewall: allow only the app server | ⬜ Planned |
 | 04 | Server hygiene: no sleep, restart after power loss, GPU memory limit | ⬜ Planned |
 | 05 | First model and smoke test from the app server | ⬜ Planned |
