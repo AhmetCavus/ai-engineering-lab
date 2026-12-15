@@ -2,6 +2,25 @@
 
 Newest entries first. Each entry: what was done, what was found, what's next.
 
+## 2026-12-15 — Step 05: first model running
+
+**Done**
+
+- Downloaded `qwen/qwen4-35b-a3b` (MLX 4-bit, 32.9 GB incl. a 0.8 GB `Dflash2` helper). Chosen by the user after weighing mixture-of-experts vs. dense. → [step 05](steps/05-first-model-and-smoke-test.md)
+- Smoke test over the OpenAI-compatible API, streamed: **0.2 s** to first token and **73.7 tokens/s** warm; cold start with loading ~18 s; a 3.9k-token prompt is read in ~3.6 s (~1,000 tokens/s).
+- Reboot check: after two restarts, the LM Studio service, the API on the LAN, the GPU limit and the power settings all came back on their own.
+
+**Found**
+
+- `lms get` silently does almost nothing without a TTY (exit code 0). Use `script` to give it one.
+- A download part can end as `resumableFailure` without any retry; the job then hangs at `active`, 0 MB/s. Running `lms get` again resumes it.
+- Defaults of the loaded model: **8k context**, 4 parallel requests, 60 min idle TTL, **thinking on**. All need tuning for real apps.
+
+**Next**
+
+- App-server chat test and firewall check after restart → milestone 1.
+- Step 06: context size, thinking off, and the structured-output test for the first app.
+
 ## 2026-12-15 — Step 04: server hygiene
 
 **Done**

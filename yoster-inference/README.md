@@ -7,7 +7,7 @@ Turning an Apple Silicon Mac mini into a dedicated **local inference server** fo
 > - **Goal:** The apps on a Linux app server use local models over a REST API instead of a cloud API.
 > - **Inference host:** Mac mini, Apple M5 Pro, 64 GB unified memory.
 > - **Runtime:** LM Studio in headless mode (MLX models), serving an OpenAI-compatible API.
-> - **Status:** API reachable from the app server only. No model loaded yet. See [Status](#status).
+> - **Status:** `qwen/qwen4-35b-a3b` serving ~74 tokens/s. Last checks for milestone 1 open. See [Status](#status).
 
 ## Why this exists
 
@@ -41,6 +41,7 @@ App server (Linux, Docker)                     Inference host (Mac mini, macOS)
 | 3 | **Expose one OpenAI-compatible endpoint, not one API per model.** | Apps use any OpenAI client library; switching models is a parameter, not a new endpoint. |
 | 4 | **Restrict the port to the app server's IP.** | The runtime's API has little or no authentication of its own. LAN exposure without a filter would let any device use it. |
 | 5 | **No gateway (LiteLLM) in the first iteration.** | One or two consuming apps don't need per-app keys or fallback yet. Adding it later changes nothing on the Mac. |
+| 6 | **First model: `qwen/qwen4-35b-a3b` (MLX, 4-bit, ~33 GB).** | Mixture of experts with ~3B active parameters: fast enough for several apps and for the first app's 120 s time limit, and LM Studio's top pick for this hardware. Fits the 56 GiB GPU limit with ~20 GB left for context. Validated for structured output in step 06. |
 
 ## Status
 
@@ -51,7 +52,7 @@ App server (Linux, Docker)                     Inference host (Mac mini, macOS)
 | [02](steps/02-serve-api-and-start-at-login.md) | Serve the API, start it automatically | ✅ Done |
 | [03](steps/03-firewall-allow-only-app-server.md) | Firewall: allow only the app server | ✅ Done |
 | [04](steps/04-server-hygiene.md) | Server hygiene: no sleep, restart after power loss, GPU memory limit, FileVault | ✅ Done |
-| 05 | First model, reboot test and smoke test from the app server | ⏳ Next |
+| [05](steps/05-first-model-and-smoke-test.md) | First model, reboot test and smoke test from the app server | 🔶 Mostly done: app-server chat test and firewall-after-reboot open |
 | 06 | Structured-output compatibility test for an existing app | ⬜ Planned |
 | 07 | Benchmarks | ⬜ Planned |
 
