@@ -2,6 +2,22 @@
 
 Newest entries first. Each entry: what was done, what was found, what's next.
 
+## 2026-12-17 — Reasoning per request, confirmed from the app server
+
+**Done**
+
+- Re-tested per-request reasoning from the app server on `/v1/chat/completions`, same one-sentence question. → [step 06, Verify](steps/06-thinking-off-and-context.md#verify)
+
+**Found**
+
+- `reasoning_effort: "xhigh"` works over the server default: 119 reasoning tokens in a separate `reasoning_content` field, 161 output tokens instead of 30.
+- A top-level `"enableThinking": true` in the request body is ignored. `reasoning_effort` is the only switch that counts on this endpoint.
+- Something polls `GET /v1/models` about every 5 seconds, day and night (~713 per hour, ~245,000 server-log lines per day with verbose logging). The service log in `~/Library/Logs/yoster-inference/` isn't rotated and had reached 11 MB.
+
+**Next**
+
+- Find the poller, turn off verbose server logging, add log rotation.
+
 ## 2026-12-16 — Step 06: thinking off and 32k context on the server
 
 **Done**

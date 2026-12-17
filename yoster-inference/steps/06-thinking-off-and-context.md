@@ -108,6 +108,8 @@ No `lms load`: the first request loads the model just in time, as in production.
 | `response_format: json_schema` (strict) | answer in `reasoning_content`, `content` empty | ✅ valid JSON in `content` |
 | `lms ps` context after a JIT load | 8192 | ✅ 32768 |
 | Client sends `reasoning_effort: "high"` | | ✅ thinks again: the override still works per request |
+| Client sends `reasoning_effort: "xhigh"` (17 Dec, from the app server) | | ✅ 119 reasoning tokens in `reasoning_content`, 161 output tokens, correct answer |
+| Client sends `reasoning_effort: "none"` plus `"enableThinking": true` (17 Dec) | | ✅ no thinking, 30 output tokens: a top-level `enableThinking` field in the request body is **ignored** |
 
 ```bash
 lms ps
