@@ -116,6 +116,32 @@ lms ps
 # qwen/qwen4-35b-a3b  IDLE  32.15 GB  32768  4  ...  60m / 1h
 ```
 
+## Pitfall: an agent configured with `medium`
+
+**18 December 2026.** An agent on the app server reported reasoning although it "sent no reasoning parameter". The server log showed something else for every one of its requests:
+
+```
+[WARN][qwen/qwen4-35b-a3b] Reasoning setting 'medium' is not supported by model 'qwen/qwen4-35b-a3b'.
+Supported settings: 'xhigh', 'high', 'low', 'off', 'on'. Falling back to reasoning setting 'on'.
+```
+
+- The reasoning level came from **the agents' own configuration**: they were set to `reasoning_effort: "medium"` (156 requests in ~11 hours). The request the agent showed didn't reflect that setting.
+- This model has no `medium` level, so LM Studio falls back to **`on`**: the server default "off" never applies.
+- The same request with truly no parameters, sent from the Mac: `reasoning_tokens: 0`, answer in `content`.
+
+| Sent | Effect on this model |
+| --- | --- |
+| nothing | server default: **off** |
+| `"none"` | off |
+| `"low"`, `"high"`, `"xhigh"` | on, at that level |
+| `"medium"` | ⚠️ unsupported, silently **on** |
+
+**Lesson:** "off by default" only holds for clients that really send nothing. A level set in a client's configuration overrides the server default, and an unsupported level turns reasoning on. Check the server log for `Reasoning setting` warnings, and let clients send `"none"` explicitly.
+
+```bash
+grep -h "Reasoning setting" ~/.lmstudio/server-logs/*/*.log | sort | uniq -c
+```
+
 ## Caveats
 
 - **The file belongs to LM Studio's model hub.** Downloading or updating the model again (`lms get qwen/qwen4-35b-a3b`) may overwrite it. After any model update, compare it with the copy in `config/model/` and re-apply the diff.

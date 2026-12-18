@@ -2,6 +2,15 @@
 
 Newest entries first. Each entry: what was done, what was found, what's next.
 
+## 2026-12-18 — "Reasoning without parameters": the agents' configuration, not the server
+
+**Found**
+
+- An agent on the app server got reasoning while "sending no reasoning parameter". The server log shows its requests arrive with `reasoning_effort: "medium"`, set in the agents' own configuration. This model has no `medium`, so LM Studio falls back to `on`. → [step 06, Pitfall](steps/06-thinking-off-and-context.md#pitfall-an-agent-configured-with-medium)
+- A request with truly no parameters still gets no reasoning: the server default from step 06 works.
+- Fix in the agents' configuration: set `"none"` to turn reasoning off, or remove the setting so the server default applies. For reasoning, use only `low`, `high`, `xhigh`.
+- Versions for reference: llmster `0.1.5+1`, `lms` CLI commit `f2451dc`, MLX engine `1.16.0` (nax), llama.cpp engine `2.86.1`. The headless daemon has no About screen; use `lms daemon status` and `lms runtime ls`.
+
 ## 2026-12-17 — Reasoning per request, confirmed from the app server
 
 **Done**
