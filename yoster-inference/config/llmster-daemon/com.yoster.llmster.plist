@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.yoster.llmster</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Library/Application Support/yoster-inference/run-llmster.sh</string>
+  </array>
+  <key>UserName</key>
+  <string><MAC_USER></string>
+  <key>GroupName</key>
+  <string>staff</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key>
+    <string>/Users/<MAC_USER></string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>10</integer>
+  <key>ProcessType</key>
+  <string>Interactive</string>
+  <key>StandardOutPath</key>
+  <string>/Users/<MAC_USER>/Library/Logs/yoster-inference/llmster.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/<MAC_USER>/Library/Logs/yoster-inference/llmster.log</string>
+</dict>
+</plist>

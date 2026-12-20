@@ -1,0 +1,108 @@
+# model.yaml is an open standard for defining cross-platform, composable AI models
+# Learn more at https://modelyaml.org
+model: qwen/qwen4-35b-a3b
+base:
+  - key: lmstudio-community/qwen4-35b-a3b-gguf
+    sources:
+      - type: huggingface
+        user: lmstudio-community
+        repo: Qwen4-35B-A3B-GGUF
+  - key: lmstudio-community/qwen4-35b-a3b-mlx-4bit
+    sources:
+      - type: huggingface
+        user: lmstudio-community
+        repo: Qwen4-35B-A3B-MLX-4bit
+  - key: lmstudio-community/qwen4-35b-a3b-mlx-6bit
+    sources:
+      - type: huggingface
+        user: lmstudio-community
+        repo: Qwen4-35B-A3B-MLX-6bit
+  - key: lmstudio-community/qwen4-35b-a3b-mlx-8bit
+    sources:
+      - type: huggingface
+        user: lmstudio-community
+        repo: Qwen4-35B-A3B-MLX-8bit
+drafters:
+  - key: radixark/qwen4-35b-a3b-dflash2
+    sources:
+      - type: huggingface
+        user: RadixArk
+        repo: Qwen4-35B-A3B-Dflash2
+    engines:
+      - splash
+metadataOverrides:
+  domain: llm
+  architectures:
+    - qwen4exp
+  compatibilityTypes:
+    - gguf
+    - safetensors
+  paramsStrings:
+    - 35B
+  minMemoryUsageBytes: 21500000000
+  contextLengths:
+    - 1048576
+  vision: true
+  reasoning: true
+  trainedForToolUse: true
+config:
+  load:
+    fields:
+      - key: llm.load.contextLength
+        value: 32768
+  operation:
+    fields:
+      - key: llm.prediction.temperature
+        value: 1.0
+      - key: llm.prediction.topKSampling
+        value: 20
+      - key: llm.prediction.topPSampling
+        value:
+          checked: true
+          value: 0.95
+      - key: llm.prediction.minPSampling
+        value:
+          checked: false
+          value: 0.0
+      - key: llm.prediction.repeatPenalty
+        value:
+          checked: false
+          value: 1.0
+      - key: llm.prediction.llama.presencePenalty
+        value:
+          checked: false
+          value: 0.0
+customFields:
+  - key: reasoningEffort
+    displayName: Reasoning Effort
+    description: Controls how much reasoning the model should perform.
+    type: select
+    defaultValue: "off"
+    options:
+      - value: xhigh
+        label: Extra High
+      - value: high
+        label: High
+      - value: low
+        label: Low
+      - value: "off"
+        label: "Off"
+    effects:
+      - type: setJinjaVariable
+        variable: reasoning_effort
+  - key: enableThinking
+    displayName: Enable Thinking
+    description: Controls whether the model will think before replying. Turned off automatically when Reasoning Effort is Off.
+    type: boolean
+    defaultValue: false
+    effects:
+      - type: setJinjaVariable
+        variable: enable_thinking
+  - key: preserveThinking
+    displayName: Preserve Thinking
+    description: Preserves reasoning content in prior assistant turns.
+    type: boolean
+    defaultValue: true
+    effects:
+      - type: setJinjaVariable
+        variable: preserve_thinking
