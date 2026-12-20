@@ -55,7 +55,8 @@ App server (Linux, Docker)                     Inference host (Mac mini, macOS)
 | [04](steps/04-server-hygiene.md) | Server hygiene: no sleep, restart after power loss, GPU memory limit, FileVault | ✅ Done |
 | [05](steps/05-first-model-and-smoke-test.md) | First model, reboot test and smoke test from the app server | ✅ Done: **milestone 1** |
 | [06](steps/06-thinking-off-and-context.md) | Thinking off and 32k context on the server; structured-output test for an existing app | 🔶 Server defaults done; app test open |
-| 07 | Benchmarks | ⬜ Planned |
+| [07](steps/07-start-at-boot-without-login.md) | Start LM Studio at boot without a desktop login (LaunchDaemon) | 🔶 Script written, not yet run |
+| 08 | Benchmarks | ⬜ Planned |
 
 The running journal is in [LOG.md](LOG.md). Config files (with placeholders) are in [config/](config/).
 

@@ -115,8 +115,8 @@ true
 
 | Situation | What to do | API back without help? |
 | --- | --- | --- |
-| Planned restart (updates, maintenance) | `sudo fdesetup authrestart` | ✅ yes: unlocks the disk once, logs in, services start |
-| Power cut | Mac powers on (`autorestart`), waits at the FileVault screen. From another machine in the LAN: `ssh <MAC_USER>@<INFERENCE_HOST_IP>`, enter the password. The connection drops briefly while the disk unlocks. | ⚠️ after the SSH unlock |
+| Planned restart (updates, maintenance) | `sudo fdesetup authrestart` | ⚠️ unlocks the disk, but may stop at the login window. The LaunchAgent from step 02 then doesn't start. Fixed by [step 07](07-start-at-boot-without-login.md), not yet reboot-tested. |
+| Power cut | Mac powers on (`autorestart`), waits at the FileVault screen. From another machine in the LAN: `ssh <MAC_USER>@<INFERENCE_HOST_IP>`, enter the password. The connection drops briefly while the disk unlocks. | ⚠️ after the SSH unlock; without a desktop login only with [step 07](07-start-at-boot-without-login.md) |
 | Normal restart from the Apple menu | same as a power cut | ⚠️ after the SSH unlock |
 
 ## Still open

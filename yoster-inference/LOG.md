@@ -2,6 +2,23 @@
 
 Newest entries first. Each entry: what was done, what was found, what's next.
 
+## 2026-12-20 — Restart without a desktop login: LaunchDaemon prepared
+
+**Found**
+
+- PR review (Codex) on step 04: after `sudo fdesetup authrestart` the Mac may stop at the login window. Our LM Studio service is a LaunchAgent and starts only with a desktop login, so the API would stay down. The SSH unlock after a power cut has the same gap.
+- Earlier reboot tests passed only because the disk was unlocked at the screen, which also logs in: boot 16:06, screen login 16:15 (`last`). The headless paths were never tested.
+- Step 02's reasoning "unlocking logs the user in" is true only for an unlock at the screen.
+
+**Done**
+
+- Wrote a LaunchDaemon that runs llmster as `<MAC_USER>` (not root) from boot, plus an installer that checks the API and a chat request, and rolls back to the LaunchAgent if either fails. → [step 07](steps/07-start-at-boot-without-login.md)
+- Corrected the restart table in [step 04](steps/04-server-hygiene.md#restart-playbook) and marked step 02's reasoning as superseded.
+
+**Next**
+
+- Run the installer, then `sudo fdesetup authrestart` without logging in and query the API from the app server.
+
 ## 2026-12-18 — "Reasoning without parameters": the agents' configuration, not the server
 
 **Found**

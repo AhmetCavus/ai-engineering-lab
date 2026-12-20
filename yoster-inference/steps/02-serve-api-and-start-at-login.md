@@ -72,6 +72,8 @@ EOF
 
 FileVault is on on this machine, so a system-level service would not start earlier in practice. The LaunchAgent is simpler and needs no root. What happens after a power loss (someone must unlock the disk) is handled in step 04.
 
+> **Superseded by [step 07](07-start-at-boot-without-login.md).** "Unlocking logs the user in" holds only for an unlock at the screen. After `fdesetup authrestart` or an SSH unlock, the Mac may stop at the login window, and a LaunchAgent never starts. Step 07 moves llmster to a LaunchDaemon that runs as the same user.
+
 ## 4. Wrapper script
 
 `lms daemon up` starts llmster and returns at once. launchd needs a process that **stays in the foreground**, so it can restart it when it dies. Running the `llmster` binary directly does that.
