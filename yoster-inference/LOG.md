@@ -2,6 +2,25 @@
 
 Newest entries first. Each entry: what was done, what was found, what's next.
 
+## 2026-12-31 — Two weeks of traffic: schema crashes, polling, prompt cache
+
+From the server logs of 15–31 December. No changes on the Mac.
+
+**Found**
+
+- **Structured output, 29 December:** 739 requests, 110 failed. `uniqueItems` (52×) and `pattern` combined with `minLength`/`maxLength` (38×) can't be turned into a grammar by the MLX engine. In the same minutes the engine segfaulted 15 times, and each crash took the parallel requests with it. The model reloaded by itself in ~10–15 s, but the agents' retries of the same schema restarted the loop. → [step 08](steps/08-structured-output-limits.md)
+- 31 December: 108 of 108 requests finished, no errors.
+- **`medium` reasoning is gone:** 155 warnings on 17 December, then 1 on 18 and 1 on 28 December. The agents' configuration fix from [step 06](steps/06-thinking-off-and-context.md#pitfall-an-agent-configured-with-medium) works.
+- **Polling:** two clients ask `GET /v1/models` every ~5 s, together ~25,700 times a day. That is >99 % of all requests and ~13 MB of server log per day (180 MB since 15 December). The service log `llmster.log` is at 199 MB and not rotated.
+- **Prompt cache on disk:** the MLX engine keeps a prompt cache per model load, capped at 8.4 GiB for a 32k context (`limiter=max_kv_size`). On 29 December it filled up and evicted 14.7 GB in total. It is temporary and deleted when the model unloads. Worth knowing on a 512 GB SSD.
+- The embedding model `text-embedding-nomic-embed-text-v1.5` (84 MB) is listed by `/v1/models`. It comes with LM Studio and was there from day one.
+
+**Still open**
+
+- Step 07: the LaunchDaemon installer has not been run yet, and the restart test without a login is open.
+- Agents: drop `uniqueItems`, don't combine `pattern` with lengths, don't retry schema `ValueError`s.
+- Reduce the polling, turn off `verbose` logging, rotate `llmster.log`.
+
 ## 2026-12-20 — Restart without a desktop login: LaunchDaemon prepared
 
 **Found**
