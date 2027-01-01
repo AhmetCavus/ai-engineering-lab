@@ -61,13 +61,15 @@ A self-hosted development environment for running local AI models without a dedi
 
 **Focus:** GPU-accelerated inference, model optimization, quantization, reasoning performance and benchmarking.
 
-### Apple Silicon — Planned Environment
+### Inference Server — Apple Silicon
 
-- Apple M5 Pro
+- Mac mini, Apple M5 Pro (18-core CPU, 20-core GPU)
 - 64 GB Unified Memory
-- 1 TB SSD
+- 512 GB SSD
 - macOS
-- MLX / llama.cpp / Ollama
+- LM Studio (headless) / MLX
+
+In use since December 2026: serves local models to self-hosted apps in the LAN over an OpenAI-compatible API. The first model, `qwen/qwen4-35b-a3b`, runs at ~74 tokens/s.
 
 **Focus:** Unified memory architecture, larger language models, parallel inference and energy-efficient AI workloads.
 
@@ -75,7 +77,7 @@ A self-hosted development environment for running local AI models without a dedi
 
 ### Technologies
 
-Python · PyTorch · Hugging Face Transformers · LangChain · LangGraph · Ollama · llama.cpp · OpenVINO · MLX
+Python · PyTorch · Hugging Face Transformers · LangChain · LangGraph · Ollama · LM Studio · llama.cpp · OpenVINO · MLX
 
 Technologies listed here represent the scope of exploration, not necessarily completed experiments.
 
