@@ -56,7 +56,8 @@ App server (Linux, Docker)                     Inference host (Mac mini, macOS)
 | [05](steps/05-first-model-and-smoke-test.md) | First model, reboot test and smoke test from the app server | ✅ Done: **milestone 1** |
 | [06](steps/06-thinking-off-and-context.md) | Thinking off and 32k context on the server; structured-output test for an existing app | 🔶 Server defaults done; app test open |
 | [07](steps/07-start-at-boot-without-login.md) | Start LM Studio at boot without a desktop login (LaunchDaemon) | 🔶 Script written, not yet run |
-| 08 | Benchmarks | ⬜ Planned |
+| [08](steps/08-structured-output-limits.md) | Structured output: schema features the MLX engine can't handle, and the crash loop they caused | ⚠️ Found from logs; client-side fix described |
+| 09 | Benchmarks | ⬜ Planned |
 
 The running journal is in [LOG.md](LOG.md). Config files (with placeholders) are in [config/](config/).
 
